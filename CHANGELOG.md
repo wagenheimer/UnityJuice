@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.0] - 2026-12-17
+
+### Added
+- JuiceCamera (shake, push, zoom punch) and Feel preset samples
+
 ## [0.1.1] - 2026-12-17
 
 ### Added
