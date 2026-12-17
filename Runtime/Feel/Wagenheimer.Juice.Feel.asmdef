@@ -1,0 +1,20 @@
+{
+  "name": "Wagenheimer.Juice.Feel",
+  "rootNamespace": "Wagenheimer.Juice",
+  "references": [
+    "Wagenheimer.Juice",
+    "MoreMountains.Tools",
+    "Lofelt.NiceVibrations"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "JUICE_FEEL"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
