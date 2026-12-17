@@ -17,5 +17,12 @@
     "feel"
   ],
   "category": "Tools",
-  "dependencies": {}
+  "dependencies": {},
+  "samples": [
+    {
+      "displayName": "Feel Presets",
+      "description": "MMF_Player prefabs (combo tiers, last card, mistake) that move the target passed to JuicePresets.Play. Needs More Mountains Feel in the game.",
+      "path": "Samples~/FeelPresets"
+    }
+  ]
 }

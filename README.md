@@ -28,6 +28,9 @@ Without Feel the core still works and haptics do nothing.
 | `JuiceTween.Bump(hudLabel, amount)` | Short unscaled punch for HUD counters when points/coins land |
 | `JuicePitch.Ladder(step, semitones, maxSteps)` | Pitch multiplier for streaks (default 0.75 semitone per step, up to ~1 octave) |
 | `JuiceHaptics.Play(HapticKind)` | Light/Medium/Heavy/Success/Failure/Selection, throttled (60 ms); `Override` lets the game take a pulse first (e.g. gamepad rumble through Rewired) |
+| `JuiceCamera.Shake(strength)` | Camera shake scaled by `Intensity`; the game can plug its own shaker in `JuiceCamera.Shaker`, otherwise a short blendable DOTween kick is used |
+| `JuiceCamera.Push(dir, distance)` / `ZoomPunch(amount)` | Blendable camera nudge toward a hit, and a quick zoom in/out (ortho size or FOV) restored even if killed |
+| `JuicePresets.Play(prefab, position, target, intensity)` | Plays a Feel `MMF_Player` prefab on `target` (pooled, retargeted through its first `MMF_ReferenceHolder`); returns false when Feel or the prefab is missing so the game can fall back |
 
 ## Example
 
@@ -41,6 +44,22 @@ if (lastCard) JuiceTime.SlowMotion(0.35f, 0.45f);
 JuiceTween.Bump(scoreLabel.transform);
 ```
 
+## Samples: Feel presets
+
+`Samples~/FeelPresets` (Package Manager > Juice Kit > Samples > Import) has five `MMF_Player` prefabs:
+`JuiceComboTier1-3` (scale punch, plus a wobble from tier 2), `JuiceLastCard` (wobble then squash) and
+`JuiceMistake` (short squash). Each starts with an `MMF_ReferenceHolder` named *Target*, and every motion
+feedback acquires its target from it, so one prefab can move any object. Reference the prefab in a field,
+or move the imported prefabs into a `Resources/Feel` folder to load them by name:
+
+```csharp
+var preset = Resources.Load<GameObject>("Feel/JuiceComboTier2");
+if (!JuicePresets.Play(preset, label.position, label)) JuiceTween.Punch(label, 0.5f, 0.6f);
+```
+
+The presets only move the target. Sound, haptics, flashes and camera stay in game code, so the game's
+options (volume, vibration, "reduce effects") still apply.
+
 ## Testing
 
 There is no device-free way to feel haptics: test Light/Medium/Heavy on an iPhone (7 or newer) and an
@@ -48,5 +67,4 @@ Android phone. In the editor, `JuiceHaptics.Backend != null` in Play mode confir
 
 ## Roadmap
 
-- Camera push/zoom punch and shake helpers (today in the game's `BoardFx`).
-- Feel `MMF_Player` preset prefabs (milestone, impact, mistake) as Samples.
+- More presets (impact, reward) and a preview window for them.
