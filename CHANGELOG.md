@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.3.0] - 2026-12-18
+
+### Added
+- JuiceText - per-letter TextMesh Pro animation (drop in, wave, shine, rise out) and sticker styling
+
 ## [0.2.0] - 2026-12-17
 
 ### Added
