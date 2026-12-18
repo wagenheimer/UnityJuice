@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.1] - 2026-12-18
+
+### Added
+- backend Android nativo de haptics (fallback sem Feel)
+
+### Changed
+- chore: add JuiceAndroidHaptics.cs.meta and document Android haptics without Feel
+
 ## [0.3.0] - 2026-12-18
 
 ### Added
