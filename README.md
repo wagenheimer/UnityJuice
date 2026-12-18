@@ -9,13 +9,14 @@ haptics on iOS, Android and gamepads. First extracted from *Forgotten Tales: Day
 "com.wagenheimer.juice": "https://github.com/wagenheimer/UnityJuice.git#v0.1.0"
 ```
 
-Requires **DOTween** (the `DOTween.dll` plugin, auto-referenced). Haptics need **More Mountains Feel**
+Requires **DOTween** (the `DOTween.dll` plugin, auto-referenced). iOS haptics need **More Mountains Feel**
 (paid, Asset Store), imported into each game under `Assets/Feel`. Feel's code is never part of this
 package.
 
 When Feel is present, the editor script `JuiceFeelDefine` adds `JUICE_FEEL` to every build target and
 the `Wagenheimer.Juice.Feel` assembly compiles, registering Nice Vibrations as the haptics backend.
-Without Feel the core still works and haptics do nothing.
+Without Feel the core still works, and Android phones vibrate through the built-in `JuiceAndroidHaptics`
+backend (system Vibrator). iOS stays silent without Feel.
 
 ## API
 
