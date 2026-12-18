@@ -31,6 +31,8 @@ Without Feel the core still works and haptics do nothing.
 | `JuiceCamera.Shake(strength)` | Camera shake scaled by `Intensity`; the game can plug its own shaker in `JuiceCamera.Shaker`, otherwise a short blendable DOTween kick is used |
 | `JuiceCamera.Push(dir, distance)` / `ZoomPunch(amount)` | Blendable camera nudge toward a hit, and a quick zoom in/out (ortho size or FOV) restored even if killed |
 | `JuicePresets.Play(prefab, position, target, intensity)` | Plays a Feel `MMF_Player` prefab on `target` (pooled, retargeted through its first `MMF_ReferenceHolder`); returns false when Feel or the prefab is missing so the game can fall back |
+| `JuiceText.Get(tmp).PlayIn().Wave().Shine()` / `PlayOut(onDone)` | Per-letter TextMesh Pro animation (letters drop in with overshoot and tilt, bob in a wave, a shine sweeps across, letters rise away). Moves the text's own glyph vertices; sizes are shares of a letter's height; unscaled time; scaled by `Intensity` |
+| `JuiceText.Style(tmp, outline, width, shadow)` / `Gradient(tmp, top, bottom)` | Sticker look on a material instance: thick outline + drop shadow (TMP underlay), and a vertical vertex gradient |
 
 ## Example
 

@@ -1,7 +1,9 @@
 {
   "name": "Wagenheimer.Juice",
   "rootNamespace": "Wagenheimer.Juice",
-  "references": [],
+  "references": [
+        "Unity.TextMeshPro"
+    ],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
