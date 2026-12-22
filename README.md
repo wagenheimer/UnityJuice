@@ -9,16 +9,22 @@ haptics on iOS, Android and gamepads. First extracted from *Forgotten Tales: Day
 "com.wagenheimer.juice": "https://github.com/wagenheimer/UnityJuice.git#v0.1.0"
 ```
 
-Requires **DOTween** (the `DOTween.dll` plugin, auto-referenced). iOS haptics need **More Mountains Feel**
-(paid, Asset Store), imported into each game under `Assets/Feel`. Feel's code is never part of this
-package.
+Requires **DOTween** (the `DOTween.dll` plugin, auto-referenced). Haptics work on phones out of the box;
+**More Mountains Feel** (paid, Asset Store) is optional. When a game has it under `Assets/Feel`, the editor
+script `JuiceFeelDefine` adds `JUICE_FEEL` to every build target and the `Wagenheimer.Juice.Feel` assembly
+compiles. Feel's code is never part of this package.
 
-When Feel is present, the editor script `JuiceFeelDefine` adds `JUICE_FEEL` to every build target and
-the `Wagenheimer.Juice.Feel` assembly compiles, registering Nice Vibrations as the haptics backend on
-iOS (and desktop). **Android always uses the built-in `JuiceAndroidHaptics`** (system Vibrator), with or
-without Feel: Nice Vibrations' Android presets are ~10 ms clips that most phone motors (no HD haptics)
-never make felt. The native pulses are 14-45 ms, and at least 28 ms per step on phones without amplitude
-control. iOS stays silent without Feel.
+Haptics backends:
+
+| Platform | Without Feel | With Feel |
+|---|---|---|
+| iOS | `JuiceIosHaptics`: UIKit feedback generators (`Runtime/Plugins/iOS/JuiceHaptics.mm`) | Nice Vibrations |
+| Android | `JuiceAndroidHaptics`: system Vibrator | `JuiceAndroidHaptics` too |
+| Desktop, consoles | none; use `JuiceHaptics.Override` for gamepad rumble | Nice Vibrations |
+
+Android always uses the built-in backend because Nice Vibrations' Android presets are ~10 ms clips that most
+phone motors (no HD haptics) never make felt. The native pulses are 14-45 ms, and at least 28 ms per step on
+phones without amplitude control. iPads have no haptic motor, so nothing plays there.
 
 ## API
 
@@ -30,7 +36,7 @@ control. iOS stays silent without Feel.
 | `JuiceTween.Punch(transform, amount, duration)` | Scale punch that replaces only its own earlier punch (does not kill moves/flips on the same transform) |
 | `JuiceTween.Bump(hudLabel, amount)` | Short unscaled punch for HUD counters when points/coins land |
 | `JuicePitch.Ladder(step, semitones, maxSteps)` | Pitch multiplier for streaks (default 0.75 semitone per step, up to ~1 octave) |
-| `JuiceHaptics.Play(HapticKind)` | Light/Medium/Heavy/Success/Failure/Selection, throttled (60 ms); `Override` lets the game take a pulse first (e.g. gamepad rumble through Rewired) |
+| `JuiceHaptics.Play(HapticKind)` | Light/Medium/Heavy/Success/Failure/Selection, throttled (60 ms, but a stronger pulse always gets through); `Override` lets the game take a pulse first (e.g. gamepad rumble through Rewired) |
 | `JuiceCamera.Shake(strength)` | Camera shake scaled by `Intensity`; the game can plug its own shaker in `JuiceCamera.Shaker`, otherwise a short blendable DOTween kick is used |
 | `JuiceCamera.Push(dir, distance)` / `ZoomPunch(amount)` | Blendable camera nudge toward a hit, and a quick zoom in/out (ortho size or FOV) restored even if killed |
 | `JuicePresets.Play(prefab, position, target, intensity)` | Plays a Feel `MMF_Player` prefab on `target` (pooled, retargeted through its first `MMF_ReferenceHolder`); returns false when Feel or the prefab is missing so the game can fall back |
