@@ -14,9 +14,11 @@ Requires **DOTween** (the `DOTween.dll` plugin, auto-referenced). iOS haptics ne
 package.
 
 When Feel is present, the editor script `JuiceFeelDefine` adds `JUICE_FEEL` to every build target and
-the `Wagenheimer.Juice.Feel` assembly compiles, registering Nice Vibrations as the haptics backend.
-Without Feel the core still works, and Android phones vibrate through the built-in `JuiceAndroidHaptics`
-backend (system Vibrator). iOS stays silent without Feel.
+the `Wagenheimer.Juice.Feel` assembly compiles, registering Nice Vibrations as the haptics backend on
+iOS (and desktop). **Android always uses the built-in `JuiceAndroidHaptics`** (system Vibrator), with or
+without Feel: Nice Vibrations' Android presets are ~10 ms clips that most phone motors (no HD haptics)
+never make felt. The native pulses are 14-45 ms, and at least 28 ms per step on phones without amplitude
+control. iOS stays silent without Feel.
 
 ## API
 
@@ -67,6 +69,8 @@ options (volume, vibration, "reduce effects") still apply.
 
 There is no device-free way to feel haptics: test Light/Medium/Heavy on an iPhone (7 or newer) and an
 Android phone. In the editor, `JuiceHaptics.Backend != null` in Play mode confirms Feel was detected.
+On Android, logcat shows `[JuiceHaptics] Android vibration ready (SDK n, amplitude control true/false)` on
+the first pulse, or why vibration was turned off.
 
 ## Roadmap
 

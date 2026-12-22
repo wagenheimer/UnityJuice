@@ -12,7 +12,17 @@ namespace Wagenheimer.Juice
     internal static class FeelHapticsBackend
     {
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        private static void Register() => JuiceHaptics.Backend = Play;
+        private static void Register()
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            // Android keeps the built-in JuiceAndroidHaptics (registered earlier, at AfterAssembliesLoaded).
+            // Nice Vibrations' Android presets are ~10 ms clips: on phones without HD haptics (most of them,
+            // plain ERM/LRA motors) they are not felt at all, which is how "vibration does nothing on Android"
+            // was reported (22/12/2026). The native backend uses longer pulses and adapts to amplitude control.
+            if (JuiceHaptics.Backend != null) return;
+#endif
+            JuiceHaptics.Backend = Play;
+        }
 
         private static void Play(HapticKind kind)
         {

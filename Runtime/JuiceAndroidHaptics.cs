@@ -25,15 +25,21 @@ namespace Wagenheimer.Juice
         private static bool _failed;
 
         // Each pulse = alternating pause/vibrate lengths in ms (index 0 is the initial pause) + amplitudes 1-255
-        // for the vibrate steps. Lengths are short on purpose: this is a tick under the finger, not a buzz.
-        private static readonly long[] LightT = { 0, 12 };
-        private static readonly int[] LightA = { 0, 70 };
-        private static readonly long[] MediumT = { 0, 20 };
-        private static readonly int[] MediumA = { 0, 140 };
-        private static readonly long[] HeavyT = { 0, 35 };
+        // for the vibrate steps. A tick under the finger, not a buzz - but long enough to be felt: the first
+        // version (8-12 ms light pulses) was not felt on common phone motors (22/12/2026), so these are longer.
+        private static readonly long[] LightT = { 0, 20 };
+        private static readonly int[] LightA = { 0, 110 };
+        private static readonly long[] MediumT = { 0, 30 };
+        private static readonly int[] MediumA = { 0, 170 };
+        private static readonly long[] HeavyT = { 0, 45 };
         private static readonly int[] HeavyA = { 0, 255 };
-        private static readonly long[] SelectionT = { 0, 8 };
-        private static readonly int[] SelectionA = { 0, 50 };
+        private static readonly long[] SelectionT = { 0, 14 };
+        private static readonly int[] SelectionA = { 0, 80 };
+
+        // Phones without amplitude control (Vibrator.hasAmplitudeControl false: most ERM motors) ignore the
+        // amplitudes above and need time to spin up; a vibrate step shorter than this is not felt there.
+        private const long MinStepWithoutAmplitude = 28;
+        private static bool _hasAmplitude;
         private static readonly long[] SuccessT = { 0, 20, 60, 35 };          // two rising taps
         private static readonly int[] SuccessA = { 0, 120, 0, 220 };
         private static readonly long[] FailureT = { 0, 40, 50, 40, 50, 60 };  // three heavy taps
@@ -62,6 +68,8 @@ namespace Wagenheimer.Juice
                     default: t = SelectionT; a = SelectionA; break;
                 }
 
+                if (!_hasAmplitude) t = Lengthen(t);
+
                 if (_sdk >= OneShotMinSdk)
                 {
                     using (var effect = t.Length == 2
@@ -74,10 +82,21 @@ namespace Wagenheimer.Juice
                     _vibrator.Call("vibrate", t[t.Length - 1]);   // old phones: no amplitude, just a short buzz
                 }
             }
-            catch (Exception)
+            catch (Exception e)
             {
-                _failed = true;   // no vibrator / blocked by the device: stop trying instead of spamming exceptions
+                // No vibrator / blocked by the device: stop trying instead of spamming exceptions, but say why once
+                // (the first version failed silently, which made a "no vibration" report impossible to diagnose).
+                _failed = true;
+                Debug.LogWarning("[JuiceHaptics] Android vibration disabled: " + e.Message);
             }
+        }
+
+        /// <summary>Copy of a pattern with every vibrate step (odd index) at least MinStepWithoutAmplitude ms.</summary>
+        private static long[] Lengthen(long[] t)
+        {
+            var r = (long[])t.Clone();
+            for (var i = 1; i < r.Length; i += 2) r[i] = Math.Max(r[i], MinStepWithoutAmplitude);
+            return r;
         }
 
         private static bool Init()
@@ -91,7 +110,14 @@ namespace Wagenheimer.Juice
             using (var version = new AndroidJavaClass("android.os.Build$VERSION"))
                 _sdk = version.GetStatic<int>("SDK_INT");
             if (_sdk >= OneShotMinSdk) _effect = new AndroidJavaClass("android.os.VibrationEffect");
-            if (_vibrator == null || !_vibrator.Call<bool>("hasVibrator")) { _failed = true; return false; }
+            if (_vibrator == null || !_vibrator.Call<bool>("hasVibrator"))
+            {
+                _failed = true;
+                Debug.Log("[JuiceHaptics] This Android device reports no vibrator.");
+                return false;
+            }
+            _hasAmplitude = _sdk >= OneShotMinSdk && _vibrator.Call<bool>("hasAmplitudeControl");
+            Debug.Log("[JuiceHaptics] Android vibration ready (SDK " + _sdk + ", amplitude control " + _hasAmplitude + ").");
             return true;
         }
 
