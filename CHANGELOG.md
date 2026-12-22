@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.4.0] - 2026-12-22
+
+### Added
+- built-in iOS haptics without Feel, and stronger pulses pass the throttle
+
 ## [0.3.2] - 2026-12-22
 
 ### Fixed
