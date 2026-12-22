@@ -1,6 +1,6 @@
 {
   "name": "com.wagenheimer.juice",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "displayName": "Juice Kit",
   "description": "Reusable game feel (\"juice\") for Unity games: camera shake/push/zoom punch, hit-stop and slow motion, runtime flashes/rings/sparks, UI punches that do not fight other tweens, a combo pitch ladder, headline text and haptics. Haptics and feedback presets run on More Mountains Feel (bought separately, imported in each game); the core works with DOTween alone.",
   "unity": "2022.3",
